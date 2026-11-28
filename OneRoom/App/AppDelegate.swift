@@ -77,7 +77,11 @@ final class GameViewController: UIViewController {
         guard !started, view.bounds.width > 0, view.window != nil else { return }
         started = true
         let s = traitCollection.displayScale
-        Display.scale = s > 0 ? s : 3
+        if traitCollection.userInterfaceIdiom == .pad {
+            Display.uiScale = min(1.45, max(1, view.bounds.width / 430))
+        }
+        // Textures are rendered at pixel density × UI scale so they stay crisp when scaled up.
+        Display.scale = (s > 0 ? s : 3) * Display.uiScale
         SceneRouter.shared.view = skView
         if ProcessInfo.processInfo.arguments.contains("-resetProgress") { GameSession.shared.resetAll() }
         if ProcessInfo.processInfo.arguments.contains("-startGame") {

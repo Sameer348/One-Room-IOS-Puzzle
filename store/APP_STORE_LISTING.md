@@ -10,7 +10,7 @@ Copy each field into App Store Connect. Character limits are Apple's.
 | **Subtitle** (30) | A cozy escape-room mystery |
 | **Primary category** | Games → Puzzle |
 | **Secondary category** | Games → Adventure |
-| **Bundle ID** | `com.yourcompany.oneroom` — replace with your own before archiving |
+| **Bundle ID** | `com.oneroom.puzzle.gam` |
 | **SKU** | ONEROOM001 |
 | **Price** | Free |
 | **In-app purchases** | None |
@@ -94,8 +94,9 @@ Upload in this order:
 
 - **6.9-inch display (required):** `store/screenshots/iphone-6.9/` — 1320 × 2868
 - **6.5-inch display:** `store/screenshots/iphone-6.5/` — 1284 × 2778
+- **13-inch iPad (required, the app supports iPad):** `store/screenshots/ipad-13/` — 2064 × 2752
 
-The app is iPhone-only (portrait), so no iPad screenshots are needed.
+The app runs on iPhone and iPad, in portrait, full screen.
 
 ## App icon & logo
 

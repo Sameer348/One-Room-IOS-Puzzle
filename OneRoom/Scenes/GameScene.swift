@@ -17,7 +17,18 @@ final class GameScene: BaseScene, InspectionHost {
     /// Room scale (points per room unit) that fits the room between the top bar and inventory.
     static func roomFitScale(size: CGSize, insets: UIEdgeInsets) -> CGFloat {
         let area = roomViewport(size: size, insets: insets)
-        return min(size.width / RoomLayout.size.width, area.height / RoomLayout.size.height)
+        let w = size.width / RoomLayout.size.width, h = area.height / RoomLayout.size.height
+        guard isWide(size: size, insets: insets) else { return min(w, h) }
+        // Wider screens (iPad): grow until the painted canvas covers the whole screen,
+        // cropping a little ceiling/floor rather than showing empty bands at the sides.
+        let cover = max(size.width / RoomLayout.canvas.width, size.height / RoomLayout.canvas.height)
+        return min(w, max(h, cover))
+    }
+
+    /// True when the room is height-limited (wider aspect than the room, e.g. iPad).
+    static func isWide(size: CGSize, insets: UIEdgeInsets) -> Bool {
+        let area = roomViewport(size: size, insets: insets)
+        return area.height / RoomLayout.size.height < size.width / RoomLayout.size.width
     }
 
     /// Vertical band (camera space, y-up from screen centre) available for the room.
@@ -44,9 +55,11 @@ final class GameScene: BaseScene, InspectionHost {
 
         let vp = GameScene.roomViewport(size: size, insets: insets)
         fitScale = GameScene.roomFitScale(size: size, insets: insets)
+        let wide = GameScene.isWide(size: size, insets: insets)
         let vig = SKSpriteNode(texture: UIArt.vignette(CGSize(width: 200, height: 300)),
-                               size: CGSize(width: RoomLayout.size.width * fitScale * 1.06, height: vp.height * 1.08))
-        vig.position = CGPoint(x: 0, y: (vp.top + vp.bottom) / 2)
+                               size: wide ? CGSize(width: size.width * 1.08, height: size.height * 1.08)
+                                          : CGSize(width: RoomLayout.size.width * fitScale * 1.06, height: vp.height * 1.08))
+        vig.position = CGPoint(x: 0, y: wide ? 0 : (vp.top + vp.bottom) / 2)
         vig.zPosition = Z.lighting
         cam.addChild(vig)
 

@@ -7,7 +7,8 @@ class BaseScene: SKScene {
     init(size: CGSize, insets: UIEdgeInsets) {
         self.insets = insets
         super.init(size: size)
-        scaleMode = .resizeFill
+        // Scene size always matches the view's aspect ratio (see SceneRouter), so nothing is cropped.
+        scaleMode = .aspectFill
         anchorPoint = CGPoint(x: 0.5, y: 0.5)
         backgroundColor = Palette.navyDeep
     }
@@ -22,8 +23,17 @@ final class SceneRouter {
     private(set) var isInGame = false
     private var transitioning = false
 
-    private var size: CGSize { view?.bounds.size ?? CGSize(width: 390, height: 844) }
-    private var insets: UIEdgeInsets { view?.safeAreaInsets ?? .zero }
+    /// Scene size in "layout points". On iPad the scene is smaller than the view and scaled up,
+    /// so the whole interface grows uniformly instead of looking tiny.
+    private var size: CGSize {
+        let b = view?.bounds.size ?? CGSize(width: 390, height: 844)
+        return CGSize(width: b.width / Display.uiScale, height: b.height / Display.uiScale)
+    }
+    private var insets: UIEdgeInsets {
+        let i = view?.safeAreaInsets ?? .zero
+        let k = Display.uiScale
+        return UIEdgeInsets(top: i.top / k, left: i.left / k, bottom: i.bottom / k, right: i.right / k)
+    }
 
     /// Scale at which world (room) textures are rendered for this screen.
     func roomTexScale() -> CGFloat {

@@ -6,6 +6,8 @@ import SpriteKit
 enum Display {
     /// Pixel density of the device screen. Set once by GameViewController.
     static var scale: CGFloat = 3
+    /// Uniform interface scale (1 on iPhone, ~1.4 on iPad).
+    static var uiScale: CGFloat = 1
 }
 
 // MARK: - Z layers

@@ -23,6 +23,13 @@ No ads · No accounts · No tracking · No third-party SDKs
 | <img src="store/screenshots/iphone-6.5/06_drawer.png" width="230"> | <img src="store/screenshots/iphone-6.5/08_door.png" width="230"> | <img src="store/screenshots/iphone-6.5/09_complete.png" width="230"> |
 | Combination lock | The door opens | Level complete |
 
+### iPad
+
+| | | |
+|:-:|:-:|:-:|
+| <img src="store/screenshots/ipad-13/02_room.png" width="230"> | <img src="store/screenshots/ipad-13/04_painting.png" width="230"> | <img src="store/screenshots/ipad-13/08_door.png" width="230"> |
+| The room | Hidden marks | The door opens |
+
 ## The game
 
 You wake in a dim, lamplit study and the door is locked. There is no character to move — you tap objects directly:
@@ -53,7 +60,7 @@ All answers come from one table in [`OneRoom/Models/Models.swift`](OneRoom/Model
 - Original synthesized ambience and sound effects; native haptics
 - Sound / Music / Haptics toggles and Reset Progress (with confirmation)
 - Automatic local save (`UserDefaults`, tolerant of corrupted data)
-- Responsive layout for every iPhone size, safe-area aware, portrait only
+- Responsive layout for every iPhone and iPad, safe-area aware, portrait only
 - VoiceOver labels and hints on interactive elements; large touch targets
 - Works fully offline
 
@@ -73,7 +80,7 @@ One Room collects **no data at all**. See the [Privacy Policy](PRIVACY.md).
 | Language | Swift 5 |
 | Frameworks | SpriteKit, UIKit, AVFoundation (Apple only) |
 | Minimum iOS | 16.0 |
-| Devices | iPhone, portrait |
+| Devices | iPhone and iPad, portrait |
 | Dependencies | None |
 
 All artwork is original and drawn procedurally with Core Graphics at launch (crisp at every screen scale). The App Icon is rendered from the same drawing code. All audio is synthesized by a script — no samples or third-party assets.
@@ -126,11 +133,11 @@ swiftc -o /tmp/icontool OneRoom/Art/EmblemArt.swift Tools/IconTool/main.swift &&
 
 ## Uploading to the App Store
 
-1. **Signing** — in the OneRoom target → *Signing & Capabilities*, choose your Team and change the bundle ID from `com.yourcompany.oneroom` to your own (e.g. `com.yourname.oneroom`).
+1. **Signing** — in the OneRoom target → *Signing & Capabilities*, choose your Team. The bundle ID is `com.oneroom.puzzle.gam`.
 2. **App Store Connect** — create a new iOS app with the same bundle ID.
 3. **Archive** — in Xcode choose *Any iOS Device (arm64)*, then *Product → Archive*, then *Distribute App → App Store Connect → Upload*.
 4. **Listing** — copy the name, subtitle, description, keywords, URLs and review notes from [`store/APP_STORE_LISTING.md`](store/APP_STORE_LISTING.md).
-5. **Screenshots** — upload `store/screenshots/iphone-6.9/` (1320×2868) and optionally `iphone-6.5/` (1284×2778).
+5. **Screenshots** — upload `store/screenshots/iphone-6.9/` (1320×2868), `iphone-6.5/` (1284×2778) and `ipad-13/` (2064×2752).
 6. **App Privacy** — answer "Data Not Collected".
 7. **Privacy Policy URL** — `https://github.com/Sameer348/One-Room-IOS-Puzzle/blob/main/PRIVACY.md`
 8. Choose the build, set the age rating (4+) and price (Free), then submit for review.
@@ -139,7 +146,7 @@ Version 1.0, build 1. Increase `CURRENT_PROJECT_VERSION` for each new upload.
 
 ## Testing checklist
 
-Tested in the iOS Simulator (iPhone 17 Pro, Release build): fresh install, new game, every object interaction, the full puzzle chain, wrong drawer and door codes, inventory select / use / inspect, save and resume across relaunch, Reset Progress, the Sound / Music / Haptics toggles, hints, Replay and Continue.
+Tested in the iOS Simulator, Release build. On iPhone 17 Pro: fresh install, new game, every object interaction, the full puzzle chain, wrong drawer and door codes, inventory select / use / inspect, save and resume across relaunch, Reset Progress, the Sound / Music / Haptics toggles, hints, Replay and Continue. On iPad Pro 13-inch: the full puzzle chain, every close-up panel, How To Play, the door sequence and Level Complete.
 
 Not yet verified: small iPhones (SE / mini) on a simulator, and performance on a physical device.
 
